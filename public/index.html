@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Enviar archivo para imprimir</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 560px; margin: 40px auto; padding: 0 16px; }
+    .card { border: 1px solid #ddd; border-radius: 12px; padding: 16px; }
+    button { padding: 10px 14px; border-radius: 10px; border: 0; cursor: pointer; }
+    input { width: 100%; padding: 10px; margin: 10px 0; }
+    #msg { margin-top: 12px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Enviar archivo para imprimir</h1>
+  <div class="card">
+    <form id="f">
+      <input type="file" name="file" accept="application/pdf,image/*" required />
+      <button type="submit">Enviar</button>
+    </form>
+    <div id="msg"></div>
+  </div>
+
+  <script>
+    const f = document.getElementById("f");
+    const msg = document.getElementById("msg");
+
+    f.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      msg.textContent = "Enviando...";
+      const fd = new FormData(f);
+      const r = await fetch("/upload", { method: "POST", body: fd });
+      msg.textContent = await r.text();
+    });
+  </script>
+</body>
+</html>
